@@ -30,9 +30,3 @@ deploy-cv/
        cd app
        python app.py
    lalu buka  http://localhost:5000
-
-[Catatan]
-- Normalisasi piksel dilakukan oleh layer Rescaling di dalam model, jadi app.py mengirim piksel 0-255 apa adanya.
-- Jika file model belum ada, app.py menampilkan pesan error yang menjelaskan langkahnya.
-- Gambar yang diupload tersimpan di app/static/images/uploads/ (hapus berkala jika sudah menumpuk).
-- Tampilan mengikuti mode terang/gelap pada sistem operasi pengguna.
