@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CIC · CIFAR-10 Image Classifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <header class="header">
+    <h1>🔭 CIC — CIFAR-10 Image Classifier</h1>
+    <p>Upload a photo or pick a sample to classify it into 10 object classes.</p>
+  </header>
+
+  <main class="container">
+    <!-- Kolom 1: Input -->
+    <section class="card">
+      <h2>1. Choose an image</h2>
+
+      <label id="dropzone" class="dropzone" for="input_gambar">
+        <input type="file" id="input_gambar" accept=".jpg,.jpeg,.png" hidden>
+        <div id="dropzone_empty">
+          <strong>Click or drag & drop an image here</strong>
+          <small>JPG or PNG (max 5 MB)</small>
+        </div>
+        <img id="preview" alt="Preview" hidden>
+      </label>
+
+      <div class="file-info">
+        <span id="file_name">No file selected</span>
+        <button type="button" id="clear_btn" class="link-btn" hidden>Clear</button>
+      </div>
+
+      <div class="samples">
+        <small>Or try a sample:</small>
+        <div class="samples-grid">
+          {% for nama in ['airplane','automobile','bird','cat','dog','ship','truck'] %}
+          <button type="button" class="sample" data-src="{{ url_for('static', filename='images/samples/' + nama + '.jpg') }}" data-name="{{ nama }}.jpg">
+            <img src="{{ url_for('static', filename='images/samples/' + nama + '.jpg') }}" alt="{{ nama }}">
+            <span>{{ nama|capitalize }}</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button type="button" id="prediksi_submit" class="btn" disabled>Classify Image</button>
+    </section>
+
+    <!-- Kolom 2: Hasil -->
+    <section class="card">
+      <h2>2. Prediction</h2>
+      <div id="hasil_prediksi" class="result">
+        <p class="muted">No prediction yet. Select an image and click <strong>Classify Image</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
